@@ -1,0 +1,13 @@
+// goose-sys's sidecar. Its C is sys's operating system calls (src: files,
+// processes and terminals on POSIX; the registry, accounts, sessions,
+// services and shares on Windows), each file under its own platform's
+// #ifdef, and a stub returning ENOTSUP for each function on the platforms
+// it is not for (src/gssys_stubs.c, from src/api.def).
+c_sources = ["src/posix.c", "src/unix.c", "src/win.c", "src/winreg.c", "src/winmgmt.c", "src/spawn.c", "src/winspawn.c", "src/gssys_stubs.c"];
+// Windows: accounts, groups and shares (netapi32), sessions (wtsapi32), the
+// registry and the service control manager (advapi32).
+c_libs_windows = ["advapi32", "netapi32", "wtsapi32"];
+
+// Programs of the package's own (tests, examples) and its scripts, not its
+// modules.
+exclude = ["test", "examples", "scripts"];
